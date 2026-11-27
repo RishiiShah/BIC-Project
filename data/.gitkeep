@@ -1,0 +1,2 @@
+# Place converted Ninapro DB2 CSV files in data/first_10_subs/S{id}_E1_A1_combined.csv.
+# See docs/Dataset_and_External_Assets.pdf or run scripts/download_ninapro_db2.py.

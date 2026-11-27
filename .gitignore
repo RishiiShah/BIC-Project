@@ -1,0 +1,52 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & packaging
+.venv/
+venv/
+ENV/
+env/
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Jupyter Notebook checkpoints & test cache
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Datasets (excluded due to size and Ninapro licensing; see docs/dataset_and_external_assets.md)
+data/*
+!data/.gitkeep
+*.csv
+*.mat
+*.h5
+*.hdf5
+
+# Trained model weights & checkpoints (excluded from Git; regenerate locally)
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+checkpoints/
+
+# Runtime outputs & generated plots (keep docs/assets/ tracked)
+outputs/
+results/
+logs/
+plot_accuracy_over_epochs.png
+plot_vth_effect.png
+plot_vdecay_effect.png
+confusion_matrix.png
+multiclass_confusion_matrix.png
+advanced_snn_results.png
+improved_ann_snn_results.png
+direct_snn_results.png
+
+# IDE & OS metadata
+.DS_Store
+.vscode/
+.idea/
+*.swp
