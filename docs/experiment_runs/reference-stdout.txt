@@ -1,0 +1,41 @@
+Using compute device: cpu
+Subject split -> Train: [1, 2, 3, 4, 5, 6, 7] | Val: [8] | Test: [9, 10]
+Windows -> Train: 78,472, Val: 11,252, Test: 22,500 | Delta threshold: 0.1 | Input spike channels: 24 (12 UP + 12 DOWN)
+
+=== Training FeedForwardSNN ===
+[FeedForwardSNN] Epoch  1/15 | Loss: 2.7339 | Train Acc: 18.55% | Val Acc: 16.51% [best val]
+[FeedForwardSNN] Epoch  2/15 | Loss: 2.6698 | Train Acc: 22.31% | Val Acc: 15.43%
+[FeedForwardSNN] Epoch  3/15 | Loss: 2.6540 | Train Acc: 23.12% | Val Acc: 13.52%
+[FeedForwardSNN] Epoch  4/15 | Loss: 2.6431 | Train Acc: 24.12% | Val Acc: 12.90%
+[FeedForwardSNN] Epoch  5/15 | Loss: 2.6339 | Train Acc: 24.83% | Val Acc: 13.19%
+[FeedForwardSNN] Epoch  6/15 | Loss: 2.6269 | Train Acc: 25.55% | Val Acc: 13.17%
+[FeedForwardSNN] Epoch  7/15 | Loss: 2.6208 | Train Acc: 26.02% | Val Acc: 12.67%
+[FeedForwardSNN] Epoch  8/15 | Loss: 2.6152 | Train Acc: 26.46% | Val Acc: 12.75%
+[FeedForwardSNN] Epoch  9/15 | Loss: 2.6111 | Train Acc: 26.81% | Val Acc: 13.09%
+[FeedForwardSNN] Epoch 10/15 | Loss: 2.6068 | Train Acc: 27.11% | Val Acc: 12.83%
+[FeedForwardSNN] Epoch 11/15 | Loss: 2.6026 | Train Acc: 27.46% | Val Acc: 12.59%
+[FeedForwardSNN] Epoch 12/15 | Loss: 2.5995 | Train Acc: 27.92% | Val Acc: 13.69%
+[FeedForwardSNN] Epoch 13/15 | Loss: 2.5960 | Train Acc: 28.02% | Val Acc: 13.61%
+[FeedForwardSNN] Epoch 14/15 | Loss: 2.5935 | Train Acc: 28.27% | Val Acc: 12.65%
+[FeedForwardSNN] Epoch 15/15 | Loss: 2.5910 | Train Acc: 28.48% | Val Acc: 13.09%
+
+=== Training RecurrentSNN ===
+[RecurrentSNN] Epoch  1/15 | Loss: 2.7276 | Train Acc: 16.77% | Val Acc: 13.83% [best val]
+[RecurrentSNN] Epoch  2/15 | Loss: 2.6710 | Train Acc: 19.91% | Val Acc: 14.37% [best val]
+[RecurrentSNN] Epoch  3/15 | Loss: 2.6516 | Train Acc: 21.05% | Val Acc: 13.81%
+[RecurrentSNN] Epoch  4/15 | Loss: 2.6323 | Train Acc: 21.28% | Val Acc: 12.22%
+[RecurrentSNN] Epoch  5/15 | Loss: 2.6189 | Train Acc: 22.22% | Val Acc: 13.14%
+[RecurrentSNN] Epoch  6/15 | Loss: 2.6133 | Train Acc: 22.89% | Val Acc: 13.25%
+[RecurrentSNN] Epoch  7/15 | Loss: 2.6008 | Train Acc: 24.19% | Val Acc: 12.98%
+[RecurrentSNN] Epoch  8/15 | Loss: 2.5935 | Train Acc: 24.22% | Val Acc: 13.11%
+[RecurrentSNN] Epoch  9/15 | Loss: 2.5902 | Train Acc: 24.60% | Val Acc: 11.70%
+[RecurrentSNN] Epoch 10/15 | Loss: 2.5861 | Train Acc: 25.04% | Val Acc: 12.82%
+[RecurrentSNN] Epoch 11/15 | Loss: 2.5833 | Train Acc: 25.25% | Val Acc: 12.61%
+[RecurrentSNN] Epoch 12/15 | Loss: 2.5781 | Train Acc: 26.04% | Val Acc: 12.32%
+[RecurrentSNN] Epoch 13/15 | Loss: 2.5738 | Train Acc: 26.37% | Val Acc: 12.86%
+[RecurrentSNN] Epoch 14/15 | Loss: 2.5767 | Train Acc: 25.95% | Val Acc: 11.85%
+[RecurrentSNN] Epoch 15/15 | Loss: 2.5734 | Train Acc: 26.76% | Val Acc: 12.77%
+
+================ HELD-OUT TEST COMPARISON ================
+Feed-Forward LIF       | Acc: 17.39% | Macro F1: 16.62% | Avg Spikes: 1233.42 (hid=1094.8, out=138.6) | Latency: 0.1487 ms/win
+Recurrent LIF (RLIF)   | Acc: 17.22% | Macro F1: 14.71% | Avg Spikes: 1545.99 (hid=1405.7, out=140.3) | Latency: 0.0765 ms/win

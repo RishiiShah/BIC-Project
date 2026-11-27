@@ -1,0 +1,198 @@
+{
+  "config": {
+    "device": "cpu",
+    "train_subjects": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "val_subjects": [
+      8
+    ],
+    "test_subjects": [
+      9,
+      10
+    ],
+    "num_classes": 17,
+    "window_size": 50,
+    "stride": 25,
+    "downsample_factor": 4,
+    "delta_threshold": 0.1,
+    "hidden_size": 128,
+    "v_decay": 0.9,
+    "threshold": 0.5,
+    "epochs": 15,
+    "learning_rate": 0.001,
+    "train_windows": 78472,
+    "val_windows": 11252,
+    "test_windows": 22500
+  },
+  "per_class_f1": {
+    "feedforward": {
+      "Thumb Up": 0.05790333878122811,
+      "Extension of Index and Middle, Flexion of Others": 0.09926470588235294,
+      "Flexion of Ring and Little Finger, Extension of Others": 0.17591339648173207,
+      "Thumb Opposing Base of Little Finger": 0.029411764705882353,
+      "Abduction of All Fingers": 0.005653710247349823,
+      "Fingers Fixed Together in Fist": 0.28261990716864366,
+      "Pointing Index": 0.1409058231488138,
+      "Adduction of Extended Fingers": 0.14634146341463414,
+      "Wrist Supination (Axis: Middle Finger)": 0.4746070133010883,
+      "Wrist Pronation (Axis: Middle Finger)": 0.21160628406540558,
+      "Wrist Supination (Axis: Little Finger)": 0.04404761904761905,
+      "Wrist Pronation (Axis: Little Finger)": 0.07270693512304251,
+      "Wrist Flexion": 0.326644890340644,
+      "Wrist Extension": 0.21160409556313994,
+      "Wrist Radial Deviation": 0.2276803118908382,
+      "Wrist Ulnar Deviation": 0.24170421958213847,
+      "Wrist Extension with Closed Hand": 0.07708119218910586
+    },
+    "recurrent": {
+      "Thumb Up": 0.04338549075391181,
+      "Extension of Index and Middle, Flexion of Others": 0.1288235294117647,
+      "Flexion of Ring and Little Finger, Extension of Others": 0.16230197219527967,
+      "Thumb Opposing Base of Little Finger": 0.0407185628742515,
+      "Abduction of All Fingers": 0.02404809619238477,
+      "Fingers Fixed Together in Fist": 0.17328918322295805,
+      "Pointing Index": 0.05593607305936073,
+      "Adduction of Extended Fingers": 0.1068840579710145,
+      "Wrist Supination (Axis: Middle Finger)": 0.4180218608371101,
+      "Wrist Pronation (Axis: Middle Finger)": 0.17542768273716952,
+      "Wrist Supination (Axis: Little Finger)": 0.03878474466709761,
+      "Wrist Pronation (Axis: Little Finger)": 0.0,
+      "Wrist Flexion": 0.2980981866430783,
+      "Wrist Extension": 0.20492272467086434,
+      "Wrist Radial Deviation": 0.21174934725848563,
+      "Wrist Ulnar Deviation": 0.23971234518577705,
+      "Wrist Extension with Closed Hand": 0.17784256559766765
+    }
+  },
+  "top_confusions": {
+    "feedforward": [
+      {
+        "true_gesture": "Wrist Radial Deviation",
+        "pred_gesture": "Pointing Index",
+        "count": 544,
+        "true_class_rate": 0.41025641025641024
+      },
+      {
+        "true_gesture": "Thumb Up",
+        "pred_gesture": "Pointing Index",
+        "count": 501,
+        "true_class_rate": 0.3786848072562358
+      },
+      {
+        "true_gesture": "Abduction of All Fingers",
+        "pred_gesture": "Pointing Index",
+        "count": 404,
+        "true_class_rate": 0.30536659108087677
+      },
+      {
+        "true_gesture": "Wrist Supination (Axis: Little Finger)",
+        "pred_gesture": "Wrist Supination (Axis: Middle Finger)",
+        "count": 376,
+        "true_class_rate": 0.2837735849056604
+      },
+      {
+        "true_gesture": "Wrist Extension with Closed Hand",
+        "pred_gesture": "Pointing Index",
+        "count": 372,
+        "true_class_rate": 0.28054298642533937
+      },
+      {
+        "true_gesture": "Pointing Index",
+        "pred_gesture": "Thumb Up",
+        "count": 365,
+        "true_class_rate": 0.2765151515151515
+      },
+      {
+        "true_gesture": "Adduction of Extended Fingers",
+        "pred_gesture": "Pointing Index",
+        "count": 359,
+        "true_class_rate": 0.27155824508320725
+      },
+      {
+        "true_gesture": "Thumb Opposing Base of Little Finger",
+        "pred_gesture": "Flexion of Ring and Little Finger, Extension of Others",
+        "count": 344,
+        "true_class_rate": 0.2588412340105342
+      }
+    ],
+    "recurrent": [
+      {
+        "true_gesture": "Wrist Extension",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 500,
+        "true_class_rate": 0.37735849056603776
+      },
+      {
+        "true_gesture": "Adduction of Extended Fingers",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 469,
+        "true_class_rate": 0.3547655068078669
+      },
+      {
+        "true_gesture": "Abduction of All Fingers",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 457,
+        "true_class_rate": 0.345427059712774
+      },
+      {
+        "true_gesture": "Pointing Index",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 456,
+        "true_class_rate": 0.34545454545454546
+      },
+      {
+        "true_gesture": "Wrist Extension with Closed Hand",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 447,
+        "true_class_rate": 0.33710407239819007
+      },
+      {
+        "true_gesture": "Wrist Pronation (Axis: Middle Finger)",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 379,
+        "true_class_rate": 0.28647014361300077
+      },
+      {
+        "true_gesture": "Thumb Opposing Base of Little Finger",
+        "pred_gesture": "Wrist Radial Deviation",
+        "count": 369,
+        "true_class_rate": 0.27765237020316025
+      },
+      {
+        "true_gesture": "Wrist Supination (Axis: Little Finger)",
+        "pred_gesture": "Wrist Supination (Axis: Middle Finger)",
+        "count": 367,
+        "true_class_rate": 0.2769811320754717
+      }
+    ]
+  },
+  "feedforward": {
+    "accuracy": 0.1739111111111111,
+    "macro_f1": 0.1662174512313917,
+    "avg_spikes_per_sample": 1233.4169333333332,
+    "avg_hidden_spikes_per_sample": 1094.8364,
+    "avg_output_spikes_per_sample": 138.58053333333334,
+    "hidden_firing_rate": 0.1710681875,
+    "latency_ms_per_window": 0.1486509074224159,
+    "num_samples": 22500.0,
+    "best_val_accuracy": 0.1651261997867046
+  },
+  "recurrent": {
+    "accuracy": 0.1721777777777778,
+    "macro_f1": 0.14705567195753974,
+    "avg_spikes_per_sample": 1545.990888888889,
+    "avg_hidden_spikes_per_sample": 1405.7200444444445,
+    "avg_output_spikes_per_sample": 140.27084444444444,
+    "hidden_firing_rate": 0.21964375694444446,
+    "latency_ms_per_window": 0.07653449631115007,
+    "num_samples": 22500.0,
+    "best_val_accuracy": 0.14370778528261643
+  }
+}
