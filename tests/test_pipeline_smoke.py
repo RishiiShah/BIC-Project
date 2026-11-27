@@ -85,6 +85,16 @@ class TestPipelineSmoke(unittest.TestCase):
         self.assertEqual(DeepConvSNN(36, 5, 32)(mt).shape, (5,))
         self.assertEqual(HierarchicalSNNEnsemble(36, 5, 32, num_experts=2)(mt).shape, (5,))
 
+    def test_invalid_subject_partitions(self) -> None:
+        from emg_snn.data.subject_split import load_subject_split_datasets
+
+        for train, val, test in (([1], [1], [2]), ([1], [2], [1]), ([1], [2], [2])):
+            with self.subTest(train=train, val=val, test=test):
+                with self.assertRaisesRegex(ValueError, "exactly once"):
+                    load_subject_split_datasets("unused", train, val, test)
+        with self.assertRaisesRegex(ValueError, "at least one"):
+            load_subject_split_datasets("unused", [1], [], [2])
+
     def test_proposal_subject_split_and_ff_vs_rlif(self) -> None:
         import numpy as np
 

@@ -136,6 +136,17 @@ def _load_group_raw(
     return records
 
 
+def validate_subject_split(
+    train_subjects: Sequence[int], val_subjects: Sequence[int], test_subjects: Sequence[int]
+) -> None:
+    groups = (train_subjects, val_subjects, test_subjects)
+    if not all(len(group) for group in groups):
+        raise ValueError("Train, validation, and test each need at least one subject.")
+    subjects = [subject for group in groups for subject in group]
+    if len(subjects) != len(set(subjects)):
+        raise ValueError("Each subject must appear exactly once across the splits.")
+
+
 def load_subject_split_datasets(
     data_dir: str | Path,
     train_subjects: Sequence[int],
@@ -159,8 +170,10 @@ def load_subject_split_datasets(
     Channel normalization statistics (mean, std) are computed exclusively from active
     gesture samples in ``train_subjects`` and applied identically to validation and test
     subjects. If ``delta_threshold`` is ``None``, the threshold producing the target
-    non-trivial spike density (~10% active UP/DOWN spikes) on train/val is selected.
+    non-trivial spike density (~10% active UP/DOWN spikes) on validation is selected.
     """
+    validate_subject_split(train_subjects, val_subjects, test_subjects)
+
     dir_path = Path(data_dir)
     rng = np.random.default_rng(seed)
 
@@ -209,7 +222,7 @@ def load_subject_split_datasets(
     if balance_train:
         x_train_analog, y_train = balance_classes(x_train_analog, y_train, rng=rng)
 
-    # Select delta threshold using ONLY train/val analog windows if not fixed.
+    # Calibrate the delta threshold on validation windows if not fixed.
     if delta_threshold is None:
         target_rate = 0.10
         best_th = float(delta_candidates[0])
