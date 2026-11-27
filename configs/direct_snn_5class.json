@@ -1,0 +1,21 @@
+{
+  "experiment_name": "direct_snn_5class",
+  "data_glob": "data/first_10_subs/*.csv",
+  "target_classes": [1, 5, 6, 11, 13],
+  "num_inputs": 12,
+  "window_size": 50,
+  "stride": 40,
+  "moving_avg_window": 50,
+  "standardize": false,
+  "max_files": 5,
+  "subsample_ratio": 0.5,
+  "batch_size": 64,
+  "epochs": 20,
+  "learning_rate": 0.002,
+  "hidden_size": 128,
+  "v_decay": 0.8,
+  "threshold": 0.25,
+  "grad_slope": 25.0,
+  "seed": 42,
+  "output_dir": "outputs/direct_snn_5class"
+}

@@ -1,0 +1,21 @@
+{
+  "experiment_name": "rate_snn_5class",
+  "data_glob": "data/first_10_subs/*.csv",
+  "target_classes": [1, 5, 6, 11, 13],
+  "num_inputs": 12,
+  "window_size": 50,
+  "stride": 10,
+  "moving_avg_window": 50,
+  "standardize": true,
+  "max_files": 10,
+  "subsample_ratio": 0.2,
+  "batch_size": 128,
+  "epochs": 40,
+  "learning_rate": 0.001,
+  "hidden_sizes": [512, 256, 128],
+  "snn_timesteps": 30,
+  "v_decay": 0.9,
+  "threshold": 1.0,
+  "seed": 42,
+  "output_dir": "outputs/rate_snn_5class"
+}
