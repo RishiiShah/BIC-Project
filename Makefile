@@ -1,7 +1,7 @@
 PYTHON ?= .venv/bin/python
 PYTEST ?= .venv/bin/pytest
 
-.PHONY: help setup verify test download-data proposal ablations clean
+.PHONY: help setup verify test download-data proposal ablations present clean
 
 help:
 	@echo "Available targets:"
@@ -11,6 +11,7 @@ help:
 	@echo "  make download-data  Download and convert Ninapro DB2 subjects 1-10"
 	@echo "  make proposal       Run controlled Feed-Forward vs Recurrent SNN experiment"
 	@echo "  make ablations      Run hidden_size and beta ablation sweep"
+	@echo "  make present        Launch interactive presentation and live inference dashboard"
 	@echo "  make clean          Remove temporary outputs and caches"
 
 setup:
@@ -33,6 +34,9 @@ proposal:
 
 ablations:
 	$(PYTHON) scripts/run_proposal_ablations.py --config configs/proposal_ff_vs_rlif.json
+
+present:
+	$(PYTHON) scripts/present_dashboard.py
 
 clean:
 	rm -rf outputs .pytest_cache build dist *.egg-info
