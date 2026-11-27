@@ -1,0 +1,54 @@
+{
+  "device": "cpu",
+  "epochs": 8,
+  "results": [
+    {
+      "model": "ANN_Delta_MLP",
+      "params": 5393,
+      "best_val_accuracy": 0.15268396729470315,
+      "test_accuracy": 0.17462222222222223,
+      "macro_f1": 0.17050137466482146,
+      "latency_ms_per_window": 0.004022118533935605
+    },
+    {
+      "model": "FeedForwardSNN",
+      "params": 5393,
+      "best_val_accuracy": 0.1651261997867046,
+      "test_accuracy": 0.1739111111111111,
+      "macro_f1": 0.1662174512313917,
+      "latency_ms_per_window": 0.04962279257791427
+    },
+    {
+      "model": "RecurrentSNN",
+      "params": 21905,
+      "best_val_accuracy": 0.14370778528261643,
+      "test_accuracy": 0.1721777777777778,
+      "macro_f1": 0.14705567195753974,
+      "latency_ms_per_window": 0.06660931293348162
+    },
+    {
+      "model": "MediumCNN (ANN)",
+      "params": 130897,
+      "best_val_accuracy": 0.13686455741201564,
+      "test_accuracy": 0.16648888888888888,
+      "macro_f1": 0.16256900798260018,
+      "latency_ms_per_window": 0.6504850833333977
+    },
+    {
+      "model": "MediumCNN->SNN",
+      "params": 130897,
+      "best_val_accuracy": 0.13686455741201564,
+      "test_accuracy": 0.14631111111111111,
+      "macro_f1": 0.1322079038926825,
+      "latency_ms_per_window": 0.634255207422474
+    },
+    {
+      "model": "DirectPureSNN",
+      "params": 20369,
+      "best_val_accuracy": 0.1543725559900462,
+      "test_accuracy": 0.18266666666666667,
+      "macro_f1": 0.17706382106422433,
+      "latency_ms_per_window": 0.08524926480022259
+    }
+  ]
+}
