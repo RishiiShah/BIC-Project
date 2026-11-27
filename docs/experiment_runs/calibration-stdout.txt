@@ -1,0 +1,6 @@
+ANN: selected 7 calibration epochs on validation subjects
+SNN: selected 14 calibration epochs on validation subjects
+S9 ANN: accuracy 20.64% → 42.53%; macro F1 17.10% → 41.93%
+S9 SNN: accuracy 19.57% → 39.22%; macro F1 17.37% → 38.90%
+S10 ANN: accuracy 18.29% → 50.05%; macro F1 16.17% → 49.11%
+S10 SNN: accuracy 15.06% → 45.01%; macro F1 13.09% → 43.66%
