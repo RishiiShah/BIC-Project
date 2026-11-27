@@ -1,0 +1,69 @@
+{
+  "device": "cpu",
+  "synthetic": false,
+  "seed": 42,
+  "epochs": 30,
+  "batch_size": 512,
+  "learning_rate": 0.001,
+  "gain_jitter": 0.35,
+  "train_subjects": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "val_subjects": [
+    8
+  ],
+  "test_subjects": [
+    9,
+    10
+  ],
+  "results": {
+    "ann": {
+      "validation": {
+        "epoch": 13,
+        "accuracy": 0.16148240312833273,
+        "macro_f1": 0.15507961909085105
+      },
+      "test": {
+        "accuracy": 0.19466666666666665,
+        "macro_f1": 0.18432697361588804
+      },
+      "subjects": {
+        "9": {
+          "accuracy": 0.20551601423487545,
+          "macro_f1": 0.17639056830398173
+        },
+        "10": {
+          "accuracy": 0.18383658969804617,
+          "macro_f1": 0.16344615338505472
+        }
+      }
+    },
+    "snn": {
+      "validation": {
+        "epoch": 7,
+        "accuracy": 0.1543725559900462,
+        "macro_f1": 0.14541977402565842
+      },
+      "test": {
+        "accuracy": 0.17315555555555556,
+        "macro_f1": 0.16265659170868396
+      },
+      "subjects": {
+        "9": {
+          "accuracy": 0.18505338078291814,
+          "macro_f1": 0.1566797373513136
+        },
+        "10": {
+          "accuracy": 0.16127886323268206,
+          "macro_f1": 0.14770122816594572
+        }
+      }
+    }
+  }
+}
