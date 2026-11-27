@@ -72,11 +72,18 @@ Large datasets, trained weights, and local runtime artifacts are excluded via `.
 - **Ninapro DB2 Dataset (`data/first_10_subs/*.csv`):** Download from the official [Ninapro DB2 Instructions Page](https://ninapro.hevs.ch/instructions/DB2.html) or run `python scripts/download_ninapro_db2.py`.
 - **Checkpoints (`*.pth`) and Outputs (`outputs/`):** Regenerated locally by running the scripts below.
 
-Full project documentation is available in PDF and Word formats:
+Full project documentation is available in PDF and Word formats, along with a presentation deck and interactive demo:
+- [Presentation Slides (PDF)](docs/EMG_SNN_Presentation.pdf) | [PowerPoint (.pptx)](docs/EMG_SNN_Presentation.pptx)
 - [Final Project Report (PDF)](docs/EMG_SNN_Final_Report.pdf) | [Word (.docx)](docs/EMG_SNN_Final_Report.docx)
 - [Dataset and External Assets Guide (PDF)](docs/Dataset_and_External_Assets.pdf) | [Word (.docx)](docs/Dataset_and_External_Assets.docx)
 - [Architecture and API Guide (PDF)](docs/Architecture_and_API_Guide.pdf) | [Word (.docx)](docs/Architecture_and_API_Guide.docx)
 - [Original Project Proposal (.docx)](EMG_SNN_Project_Plan_Final.docx)
+
+To launch the interactive local presentation dashboard (charts + live test window spike raster & inference):
+
+```bash
+python scripts/present_dashboard.py
+```
 
 ## Setup and Usage
 

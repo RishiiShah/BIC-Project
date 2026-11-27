@@ -48,11 +48,13 @@ class TestConfigAndStructure(unittest.TestCase):
         self.assertEqual(list((ROOT / "docs").glob("*.md")), [])
         for doc_stem in (
             "EMG_SNN_Final_Report",
+            "EMG_SNN_Presentation",
             "Dataset_and_External_Assets",
             "Architecture_and_API_Guide",
         ):
             self.assertTrue((ROOT / "docs" / f"{doc_stem}.pdf").exists())
-            self.assertTrue((ROOT / "docs" / f"{doc_stem}.docx").exists())
+            ext = ".pptx" if doc_stem == "EMG_SNN_Presentation" else ".docx"
+            self.assertTrue((ROOT / "docs" / f"{doc_stem}{ext}").exists())
 
         link_pattern = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
         readme = ROOT / "README.md"
