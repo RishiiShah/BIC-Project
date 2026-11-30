@@ -135,9 +135,16 @@ def _load_json_safe(path: Path, default: Any) -> Any:
 def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
     ff = comp.get("feedforward", {})
     rl = comp.get("recurrent", {})
+
+    def validation_score(row: dict) -> str:
+        # Older runs recorded the source ANN score for the converted model.
+        key = "validation_accuracy" if row["model"] == "MediumCNN->SNN" else "best_val_accuracy"
+        score = row.get(key)
+        return "—" if score is None else f"{score:.2%}"
+
     sa_rows = "".join(
         f"<tr><td>{r['model']}</td><td>{r['params']:,}</td>"
-        f"<td>{r['best_val_accuracy']*100:.2f}%</td><td><b>{r['test_accuracy']*100:.2f}%</b></td>"
+        f"<td>{validation_score(r)}</td><td><b>{r['test_accuracy']*100:.2f}%</b></td>"
         f"<td>{r['macro_f1']*100:.2f}%</td><td>{r['latency_ms_per_window']:.4f}</td></tr>"
         for r in snn_ann.get("results", [])
     )

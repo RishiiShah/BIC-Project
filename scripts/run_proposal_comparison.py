@@ -43,7 +43,7 @@ def _train_with_val_selection(
     grad_clip: float,
     ckpt_path: Path,
 ):
-    """Train model using BPTT and restore weights achieving highest validation Macro F1."""
+    """Train model using BPTT and restore weights achieving highest validation accuracy."""
     optimizer = torch.optim.Adam(model.parameters(), lr=lr)
     loss_fn = SF.ce_rate_loss()
 

@@ -56,7 +56,7 @@ def resolve_device(args: argparse.Namespace):
 
 def load_and_override_config(args: argparse.Namespace) -> ExperimentConfig:
     """Load base JSON config and apply any CLI overrides."""
-    cfg = load_config(args.config) if Path(args.config).exists() else ExperimentConfig()
+    cfg = load_config(args.config)
     if args.data_glob is not None:
         cfg.data_glob = args.data_glob
     if args.max_files is not None:

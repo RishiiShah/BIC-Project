@@ -29,6 +29,7 @@ from emg_snn.evaluation.metrics import compute_accuracy, compute_macro_f1
 from emg_snn.models.ann_to_snn import MediumCNN, SNNFromANN
 from emg_snn.models.proposal_snn import FeedForwardSNN, RecurrentSNN
 from emg_snn.models.pure_snn import DirectPureSNN
+from emg_snn.training.trainer import evaluate_model
 
 
 class PerStepReLUMLP(nn.Module):
@@ -229,7 +230,7 @@ def main() -> None:
     set_seed(cfg.seed)
     device = resolve_device(args)
     pin = device.type == "cuda"
-    out_dir = Path("outputs/snn_vs_ann_benchmark")
+    out_dir = Path(args.output_dir or "outputs/snn_vs_ann_benchmark")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1) Delta-spike models (FeedForwardSNN, RecurrentSNN, PerStepReLUMLP)
@@ -251,7 +252,7 @@ def main() -> None:
     )
     d_tr, d_va, d_te = build_split_dataloaders(delta_split, batch_size=cfg.batch_size, pin_memory=pin)
 
-    # 2) Analog-input models (MediumCNN ANN, SNNFromANN, MultiClassConvSNN)
+    # 2) Analog-input models (MediumCNN, SNNFromANN, DirectPureSNN)
     ax_tr, ay_tr, ax_va, ay_va, ax_te, ay_te = _load_analog_split(cfg, args.synthetic)
     a_tr, a_va, a_te = _make_loaders(ax_tr, ay_tr, ax_va, ay_va, ax_te, ay_te, cfg.batch_size, pin)
 
@@ -270,7 +271,10 @@ def main() -> None:
     rows.append(_train_eval_model("MediumCNN (ANN)", cnn_ann, False, a_tr, a_va, a_te, device, cfg.epochs, cfg.learning_rate))
 
     converted_snn = SNNFromANN(cnn_ann, timesteps=10, beta=0.9).to(device)
-    rows.append(_evaluate_only("MediumCNN->SNN", converted_snn, False, a_te, device, rows[-1]["best_val_accuracy"]))
+    converted_val, _, _ = evaluate_model(converted_snn, a_va, device)
+    converted_result = _evaluate_only("MediumCNN->SNN", converted_snn, False, a_te, device, converted_val)
+    converted_result["validation_accuracy"] = converted_result.pop("best_val_accuracy")
+    rows.append(converted_result)
 
     set_seed(cfg.seed)
     rows.append(_train_eval_model("DirectPureSNN", DirectPureSNN(num_inputs=12, hidden_size=cfg.hidden_size, num_outputs=17, v_decay=0.8, threshold=0.25), True, a_tr, a_va, a_te, device, cfg.epochs, cfg.learning_rate))

@@ -202,7 +202,9 @@ def main() -> None:
     _plot_ablation_summary(records, out_dir / "ablation_summary.png")
 
     md_lines = [
-        "# Controlled Ablation Results (Feed-Forward vs. Recurrent LIF)",
+        "# Hidden Width and Decay Sweep",
+        "",
+        "Each setting is evaluated on the same test subjects. Use validation accuracy to select a setting.",
         "",
         "| Model | Hidden Size | Beta | Val Acc | Test Acc | Macro F1 | Avg Spikes/Win | Latency (ms/win) |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |",
