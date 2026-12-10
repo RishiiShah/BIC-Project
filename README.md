@@ -33,6 +33,8 @@ In a separate eight-epoch benchmark, a parameter-matched ReLU MLP on the same de
 
 Two test participants and one seed limit inference about new subjects. Overlapping windows from one recording are correlated. The results describe performance on this split, and the parameter imbalance prevents isolating the effect of recurrence from added capacity. The comparison records spike counts and software timing. Energy and end-to-end response time require separate measurements.
 
+Open follow-up work is listed at the end of the [experiment log](EXPERIMENT_LOG.md#run-records): more subject folds and seeds to test the zero-shot results, and a second recording session to test whether calibration carries across days.
+
 The [experiment notebook](notebooks/bic_emg_snn_experiments.ipynb) also includes pooled-subject exploratory experiments. Their class sets and split protocols differ from the cross-subject benchmark, and overlapping windows may span both partitions.
 
 ### Log-envelope follow-up
@@ -113,5 +115,15 @@ The dashboard displays saved experiment outputs and runs a sample through the mo
 | Original proposal | | [Word](EMG_SNN_Project_Plan_Final.docx) |
 
 Source code lives in [`src/emg_snn/`](src/emg_snn/), entry points in [`scripts/`](scripts/), and automated checks in [`tests/`](tests/).
+
+## Team and contributing
+
+Team 6 is Rishi, Om, and Joy. [CONTRIBUTORS.md](CONTRIBUTORS.md) lists who did what.
+
+To change the code:
+
+1. Work on a branch and keep each commit to one change.
+2. Run `make test` before pushing. The tests use synthetic data on the CPU, so they need no dataset or GPU.
+3. Leave the files in [`docs/experiment_runs/`](docs/experiment_runs/) as they are. They are the evidence behind the tables above, and `tests/test_experiment_runs_schema.py` checks them against the README. A new experiment gets a new record and an entry in the [experiment log](EXPERIMENT_LOG.md).
 
 Code uses the [MIT license](LICENSE). Dataset access and use are governed by [Ninapro](https://ninapro.hevs.ch/).
