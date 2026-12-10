@@ -131,7 +131,51 @@ DASHBOARD_RECORDS: Dict[str, Tuple[str, str, Any]] = {
     "comparison": ("outputs/proposal_comparison/comparison_metrics.json", "original-comparison.json", {}),
     "ablations": ("outputs/proposal_comparison/ablations/ablation_results.json", "original-ablation.json", []),
     "snn_ann": ("outputs/snn_vs_ann_benchmark/snn_vs_ann_results.json", "original-benchmark.json", {"results": []}),
+    "envelope": ("outputs/envelope_models/metrics.json", "envelope.json", {}),
+    "gain_jitter": ("outputs/envelope_gain_jitter/metrics.json", "gain-jitter.json", {}),
+    "calibration": ("outputs/envelope_models/calibration_metrics.json", "calibration.json", {}),
 }
+
+ENVELOPE_MODELS = (("ann", "Log-envelope ANN"), ("snn", "Log-envelope SNN"))
+
+
+def _pct(value: Any) -> str:
+    return "—" if value is None else f"{value * 100:.2f}%"
+
+
+def _envelope_rows(record: dict, suffix: str = "") -> str:
+    """Table rows for a train_envelope_models.py metrics record."""
+    rows = []
+    for key, label in ENVELOPE_MODELS:
+        row = record.get("results", {}).get(key)
+        if not row:
+            continue
+        val, test = row.get("validation", {}), row.get("test", {})
+        subjects = row.get("subjects", {})
+        per_subject = ", ".join(f"S{s}: {_pct(v.get('accuracy'))}" for s, v in subjects.items())
+        rows.append(
+            f"<tr><td>{label}{suffix}</td><td>{val.get('epoch', '—')}</td><td>{_pct(val.get('macro_f1'))}</td>"
+            f"<td><b>{_pct(test.get('accuracy'))}</b></td><td>{_pct(test.get('macro_f1'))}</td><td>{per_subject}</td></tr>"
+        )
+    return "".join(rows)
+
+
+def _calibration_rows(record: dict) -> str:
+    """Table rows for a calibrate_envelope_models.py metrics record."""
+    rows = []
+    for key, label in ENVELOPE_MODELS:
+        row = record.get(key)
+        if not row:
+            continue
+        for subject, scores in row.get("subjects", {}).items():
+            before, after = scores.get("zero_shot", {}), scores.get("calibrated", {})
+            rows.append(
+                f"<tr><td>{label}</td><td>{subject}</td><td>{row.get('epochs', '—')}</td>"
+                f"<td>{scores.get('evaluation_windows', 0):,}</td>"
+                f"<td>{_pct(before.get('accuracy'))} &rarr; <b>{_pct(after.get('accuracy'))}</b></td>"
+                f"<td>{_pct(before.get('macro_f1'))} &rarr; <b>{_pct(after.get('macro_f1'))}</b></td></tr>"
+            )
+    return "".join(rows)
 
 
 def load_dashboard_records(root: Path = ROOT_DIR) -> Tuple[Dict[str, Any], Dict[str, str]]:
@@ -163,8 +207,20 @@ def _source_note(sources: Dict[str, str], name: str) -> str:
     return f'<p class="source">{kind}: <code>{source}</code></p>'
 
 
-def _build_html(comp: dict, ablations: list, snn_ann: dict, sources: Dict[str, str] | None = None) -> str:
+def _build_html(
+    comp: dict,
+    ablations: list,
+    snn_ann: dict,
+    sources: Dict[str, str] | None = None,
+    envelope: dict | None = None,
+    gain_jitter: dict | None = None,
+    calibration: dict | None = None,
+) -> str:
     sources = sources or {}
+    env_rows = _envelope_rows(envelope or {}) + _envelope_rows(gain_jitter or {}, " + gain jitter")
+    cal_rows = _calibration_rows(calibration or {})
+    jitter_sd = (gain_jitter or {}).get("gain_jitter")
+    jitter_note = "" if jitter_sd is None else f" (log-space SD {jitter_sd})"
     ff = comp.get("feedforward", {})
     rl = comp.get("recurrent", {})
 
@@ -228,7 +284,9 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict, sources: Dict[str, s
   <button onclick="showTab('errors', this)">2. Confusion &amp; Per-Gesture F1</button>
   <button onclick="showTab('ablations', this)">3. Ablation Study</button>
   <button onclick="showTab('snn_ann', this)">4. SNN vs. ANN</button>
-  <button onclick="showTab('live', this)">5. Live Spike Demo</button>
+  <button onclick="showTab('envelope', this)">5. Log-Envelope Follow-Up</button>
+  <button onclick="showTab('calibration', this)">6. Personalization</button>
+  <button onclick="showTab('live', this)">7. Live Spike Demo</button>
 </nav>
 <main>
   <section id="overview" class="panel active">
@@ -270,6 +328,27 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict, sources: Dict[str, s
     </table>
     {_source_note(sources, "snn_ann")}
     <img src="/assets/snn_vs_ann_comparison.png" alt="SNN vs ANN Benchmark">
+  </section>
+
+  <section id="envelope" class="panel">
+    <h2>Log-Envelope Follow-Up and Channel-Gain Jitter (Subjects 9 &amp; 10)</h2>
+    <p>Each 100 ms window is pooled into five 20 ms intervals of absolute and channel-relative log amplitude. Checkpoints are selected by Subject 8 macro F1; gain jitter{jitter_note} is applied to training batches only.</p>
+    <table>
+      <tr><th>Model</th><th>Selected Epoch</th><th>Val Macro F1 (S8)</th><th>Test Acc (S9–S10)</th><th>Test Macro F1</th><th>Per-Subject Acc</th></tr>
+      {env_rows}
+    </table>
+    {_source_note(sources, "envelope")}
+    {_source_note(sources, "gain_jitter")}
+  </section>
+
+  <section id="calibration" class="panel">
+    <h2>One-Repetition Personalization</h2>
+    <p>Envelope checkpoints (no gain jitter) fine-tuned per participant on the first repetition of every gesture, then scored on later repetitions. Subject 8 chose the number of fine-tuning epochs. These are within-session results with labeled data from the intended user.</p>
+    <table>
+      <tr><th>Model</th><th>Subject</th><th>Epochs</th><th>Scored Windows</th><th>Accuracy Before &rarr; After</th><th>Macro F1 Before &rarr; After</th></tr>
+      {cal_rows}
+    </table>
+    {_source_note(sources, "calibration")}
   </section>
 
   <section id="live" class="panel">
@@ -400,7 +479,15 @@ def main() -> None:
     records, sources = load_dashboard_records()
     for name, source in sources.items():
         print(f"  {name}: {source}")
-    html_page = _build_html(records["comparison"], records["ablations"], records["snn_ann"], sources)
+    html_page = _build_html(
+        records["comparison"],
+        records["ablations"],
+        records["snn_ann"],
+        sources,
+        envelope=records["envelope"],
+        gain_jitter=records["gain_jitter"],
+        calibration=records["calibration"],
+    )
 
     handler = create_handler(demo_ctx, html_page)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
