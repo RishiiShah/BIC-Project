@@ -1,0 +1,21 @@
+{
+  "experiment_name": "envelope_17class",
+  "data_dir": "data/first_10_subs",
+  "target_classes": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17],
+  "num_classes": 17,
+  "num_inputs": 12,
+  "moving_avg_window": 50,
+  "downsample_factor": 4,
+  "window_size": 50,
+  "stride": 25,
+  "subsample_ratio": 1.0,
+  "train_subjects": [1, 2, 3, 4, 5, 6, 7],
+  "val_subjects": [8],
+  "test_subjects": [9, 10],
+  "batch_size": 512,
+  "epochs": 30,
+  "learning_rate": 0.001,
+  "hidden_size": 128,
+  "seed": 42,
+  "output_dir": "outputs/envelope_models"
+}

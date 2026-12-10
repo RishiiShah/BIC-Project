@@ -59,9 +59,8 @@ def build_classifier(name, channels, width, classes):
 def main():
     parser = build_base_parser(
         "Train log-envelope models using the Ninapro subject split.",
-        "configs/proposal_ff_vs_rlif.json",
+        "configs/envelope_17class.json",
     )
-    parser.set_defaults(epochs=30, batch_size=512, output_dir="outputs/envelope_models")
     parser.add_argument(
         "--gain-jitter", type=float, default=0.0,
         help="Training-only standard deviation of independent channel gains in log space.",

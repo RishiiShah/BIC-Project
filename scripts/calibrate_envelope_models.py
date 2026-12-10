@@ -76,7 +76,7 @@ def accuracy_curve(model, loss_fn, mode, enrollment, evaluation, epochs, *, endp
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/proposal_ff_vs_rlif.json")
+    parser.add_argument("--config", default="configs/envelope_17class.json")
     parser.add_argument("--pretrained", type=Path, default=Path("outputs/envelope_models"))
     args = parser.parse_args()
     cfg = load_config(args.config)
