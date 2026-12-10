@@ -1,6 +1,6 @@
 # Cross-subject EMG gesture classification with spiking neural networks
 
-Brain-Inspired Computing final project · Team 6
+Brain-Inspired Computing final project · Team 6 · [Contributors](CONTRIBUTORS.md)
 
 We tested whether recurrent synaptic connections improve hand and wrist gesture recognition from surface electromyography (sEMG) on people absent from training. On the recorded Ninapro DB2 split, the recurrent LIF model scored 0.17 percentage points below the feed-forward model in accuracy and 1.91 points below it in macro F1, while emitting 25.3% more hidden and output spikes per window.
 

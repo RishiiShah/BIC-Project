@@ -10,7 +10,9 @@ readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.9"
 authors = [
-    { name = "Brain-Inspired Computing Project" }
+    { name = "Rishi" },
+    { name = "Om" },
+    { name = "Joy" },
 ]
 keywords = [
     "spiking-neural-networks",

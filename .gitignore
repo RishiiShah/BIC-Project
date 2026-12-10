@@ -17,7 +17,7 @@ dist/
 .ipynb_checkpoints/
 .pytest_cache/
 
-# Datasets (excluded due to size and Ninapro licensing; see docs/dataset_and_external_assets.md)
+# Datasets (excluded due to size and Ninapro licensing; see docs/Dataset_and_External_Assets.pdf)
 data/*
 !data/.gitkeep
 *.csv
