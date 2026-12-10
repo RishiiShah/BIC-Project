@@ -102,7 +102,7 @@ python scripts/run_proposal_comparison.py --synthetic --epochs 1 --device cpu --
 python scripts/present_dashboard.py
 ```
 
-The dashboard displays saved experiment outputs and runs a sample through the models. Check its data and checkpoint status before interpreting demo predictions.
+The dashboard displays saved experiment outputs and runs a sample through the models. When `outputs/` has no results yet, it falls back to the frozen records in `docs/experiment_runs/` and labels each table with its source. Check its data and checkpoint status before interpreting demo predictions.
 
 ## Documentation
 

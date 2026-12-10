@@ -126,13 +126,45 @@ class DemoContext:
         }
 
 
-def _load_json_safe(path: Path, default: Any) -> Any:
-    if path.exists():
-        return json.loads(path.read_text(encoding="utf-8"))
-    return default
+# name -> (local output written by a fresh run, frozen record committed to Git, empty default)
+DASHBOARD_RECORDS: Dict[str, Tuple[str, str, Any]] = {
+    "comparison": ("outputs/proposal_comparison/comparison_metrics.json", "original-comparison.json", {}),
+    "ablations": ("outputs/proposal_comparison/ablations/ablation_results.json", "original-ablation.json", []),
+    "snn_ann": ("outputs/snn_vs_ann_benchmark/snn_vs_ann_results.json", "original-benchmark.json", {"results": []}),
+}
 
 
-def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
+def load_dashboard_records(root: Path = ROOT_DIR) -> Tuple[Dict[str, Any], Dict[str, str]]:
+    """Load each results table from ``outputs/`` or, failing that, ``docs/experiment_runs/``.
+
+    Returns the loaded records and a label per record naming the file it came from,
+    so a fresh clone shows the recorded tables without re-training.
+    """
+    records: Dict[str, Any] = {}
+    sources: Dict[str, str] = {}
+    frozen_dir = root / "docs" / "experiment_runs"
+    for name, (local, frozen, default) in DASHBOARD_RECORDS.items():
+        for candidate in (root / local, frozen_dir / frozen):
+            if candidate.exists():
+                records[name] = json.loads(candidate.read_text(encoding="utf-8"))
+                sources[name] = candidate.relative_to(root).as_posix()
+                break
+        else:
+            records[name] = default
+            sources[name] = "no record found"
+    return records, sources
+
+
+def _source_note(sources: Dict[str, str], name: str) -> str:
+    source = sources.get(name, "no record found")
+    kind = "Frozen run record" if source.startswith("docs/") else "Local run output"
+    if source == "no record found":
+        kind = "Missing"
+    return f'<p class="source">{kind}: <code>{source}</code></p>'
+
+
+def _build_html(comp: dict, ablations: list, snn_ann: dict, sources: Dict[str, str] | None = None) -> str:
+    sources = sources or {}
     ff = comp.get("feedforward", {})
     rl = comp.get("recurrent", {})
 
@@ -180,6 +212,7 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
   canvas {{ border: 1px solid #cbd5e1; border-radius: 4px; background: #fff; width: 100%; max-width: 720px; height: 220px; }}
   .badge-ok {{ color: #15803d; font-weight: 700; }}
   .badge-err {{ color: #b91c1c; font-weight: 700; }}
+  .source {{ color: #64748b; font-size: 12px; margin: 4px 0 0; }}
 </style>
 </head>
 <body>
@@ -206,6 +239,7 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
       <tr><td>FeedForwardSNN (H=128, beta=0.9)</td><td>{ff.get('best_val_accuracy',0)*100:.2f}%</td><td><b>{ff.get('accuracy',0)*100:.2f}%</b></td><td><b>{ff.get('macro_f1',0)*100:.2f}%</b></td><td>{ff.get('avg_spikes_per_sample',0):.1f}</td><td>{ff.get('latency_ms_per_window',0):.4f}</td></tr>
       <tr><td>RecurrentSNN (H=128, beta=0.9)</td><td>{rl.get('best_val_accuracy',0)*100:.2f}%</td><td>{rl.get('accuracy',0)*100:.2f}%</td><td>{rl.get('macro_f1',0)*100:.2f}%</td><td>{rl.get('avg_spikes_per_sample',0):.1f}</td><td>{rl.get('latency_ms_per_window',0):.4f}</td></tr>
     </table>
+    {_source_note(sources, "comparison")}
     <img src="/assets/proposal_ff_vs_rlif_comparison.png" alt="Feed-Forward vs Recurrent Comparison">
   </section>
 
@@ -225,6 +259,7 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
       <tr><th>Model</th><th>H</th><th>Beta</th><th>Test Acc</th><th>Macro F1</th><th>Avg Spikes/Win</th><th>Latency (ms/win)</th></tr>
       {abl_rows}
     </table>
+    {_source_note(sources, "ablations")}
   </section>
 
   <section id="snn_ann" class="panel">
@@ -233,6 +268,7 @@ def _build_html(comp: dict, ablations: list, snn_ann: dict) -> str:
       <tr><th>Model</th><th>Params</th><th>Val Acc (S8)</th><th>Test Acc (S9–S10)</th><th>Macro F1</th><th>Latency (ms/win)</th></tr>
       {sa_rows}
     </table>
+    {_source_note(sources, "snn_ann")}
     <img src="/assets/snn_vs_ann_comparison.png" alt="SNN vs ANN Benchmark">
   </section>
 
@@ -361,10 +397,10 @@ def main() -> None:
         )
         return
 
-    comp = _load_json_safe(ROOT_DIR / "outputs/proposal_comparison/comparison_metrics.json", {})
-    ablations = _load_json_safe(ROOT_DIR / "outputs/proposal_comparison/ablations/ablation_results.json", [])
-    snn_ann = _load_json_safe(ROOT_DIR / "outputs/snn_vs_ann_benchmark/snn_vs_ann_results.json", {"results": []})
-    html_page = _build_html(comp, ablations, snn_ann)
+    records, sources = load_dashboard_records()
+    for name, source in sources.items():
+        print(f"  {name}: {source}")
+    html_page = _build_html(records["comparison"], records["ablations"], records["snn_ann"], sources)
 
     handler = create_handler(demo_ctx, html_page)
     server = ThreadingHTTPServer(("127.0.0.1", args.port), handler)
