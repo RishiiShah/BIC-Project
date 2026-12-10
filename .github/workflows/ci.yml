@@ -27,3 +27,6 @@ jobs:
 
       - name: Run test suite
         run: pytest -v
+
+      - name: Synthetic pipeline smoke run
+        run: make ci-smoke PYTHON=python

@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 from pathlib import Path
 
@@ -58,16 +59,23 @@ def build_classifier(name, channels, width, classes):
 
 def main():
     parser = build_base_parser(
-        "Train log-envelope models using the Ninapro subject split.",
-        "configs/proposal_ff_vs_rlif.json",
+        "Train log-envelope ANN and SNN classifiers on the 7/1/2 subject split (Ninapro DB2 Exercise B).",
+        "configs/envelope_17class.json",
     )
-    parser.set_defaults(epochs=30, batch_size=512, output_dir="outputs/envelope_models")
+    parser.formatter_class = argparse.RawDescriptionHelpFormatter
+    parser.epilog = """examples:
+  python scripts/train_envelope_models.py --device cpu
+  python scripts/train_envelope_models.py --device cpu --gain-jitter 0.35 --output-dir outputs/envelope_gain_jitter
+  python scripts/train_envelope_models.py --synthetic --epochs 1 --device cpu --output-dir outputs/smoke_envelope"""
+    parser.add_argument("--data-dir", type=str, default=None, help="Directory with S*_E1_A1_combined.csv files.")
     parser.add_argument(
         "--gain-jitter", type=float, default=0.0,
         help="Training-only standard deviation of independent channel gains in log space.",
     )
     args = parser.parse_args()
     cfg = load_and_override_config(args)
+    if args.data_dir is not None:
+        cfg.data_dir = args.data_dir
     cfg.target_classes = cfg.target_classes or list(EXERCISE_B_CLASSES)
     cfg.num_classes = len(cfg.target_classes)
     validate_subject_split(cfg.train_subjects, cfg.val_subjects, cfg.test_subjects)

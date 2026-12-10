@@ -77,6 +77,13 @@ make verify
 make test
 ```
 
+Other make targets wrap the experiment scripts so you need not remember their names (`make help` lists them):
+
+- `make proposal`, `make ablations`, `make benchmark`: delta-encoded LIF comparison, width and decay sweep, SNN vs. ANN benchmark
+- `make envelope`, `make envelope-jitter`, `make calibrate`: log-envelope training, the gain-jitter variant, one-repetition personalization
+- `make ci-smoke`: one-epoch synthetic run on the CPU, no dataset needed
+- `make present`: the dashboard
+
 The downloader writes ten CSVs to `data/first_10_subs/` (about 3 GB total). If you already have the Exercise B exports, place them there as `S1_E1_A1_combined.csv` through `S10_E1_A1_combined.csv`.
 
 ```bash
@@ -86,6 +93,8 @@ python scripts/run_snn_vs_ann_benchmark.py --device cpu --epochs 8
 ```
 
 All three commands use [the subject-split config](configs/proposal_ff_vs_rlif.json). The comparison writes metrics, predictions, figures, and checkpoints under `outputs/proposal_comparison/`. The sweep writes tables and figures under its `ablations/` subdirectory. The benchmark writes a JSON summary and plot under `outputs/snn_vs_ann_benchmark/`. These outputs, the dataset, and checkpoints are local files excluded from Git.
+
+To check a fresh comparison against the recorded one, run `python scripts/compare_reproduction.py outputs/proposal_comparison/comparison_metrics.json`. It diffs the split, window counts, accuracies, macro F1 and spike counts against [`original-comparison.json`](docs/experiment_runs/original-comparison.json) (`--reference rerun` uses the reference rerun) and exits nonzero on any difference. Latency is shown but not compared.
 
 The log-envelope experiments reuse the same subject partition. Training saves checkpoints, training normalization statistics, test predictions, and per-subject scores under `outputs/envelope_models/`. Calibration adds per-subject checkpoints and a separate metrics file.
 
@@ -102,7 +111,7 @@ python scripts/run_proposal_comparison.py --synthetic --epochs 1 --device cpu --
 python scripts/present_dashboard.py
 ```
 
-The dashboard displays saved experiment outputs and runs a sample through the models. Check its data and checkpoint status before interpreting demo predictions.
+The dashboard displays saved experiment outputs and runs a sample through the models. When `outputs/` has no results yet, it falls back to the frozen records in `docs/experiment_runs/` and labels each table with its source. Check its data and checkpoint status before interpreting demo predictions.
 
 ## Documentation
 

@@ -75,11 +75,32 @@ def accuracy_curve(model, loss_fn, mode, enrollment, evaluation, epochs, *, endp
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", default="configs/proposal_ff_vs_rlif.json")
-    parser.add_argument("--pretrained", type=Path, default=Path("outputs/envelope_models"))
+    parser = argparse.ArgumentParser(
+        description=(
+            "Fine-tune log-envelope checkpoints on each test subject's first repetition and "
+            "compare against zero-shot inference (Ninapro DB2 Exercise B, CPU)."
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+        epilog="""examples:
+  python scripts/calibrate_envelope_models.py
+  python scripts/calibrate_envelope_models.py --pretrained outputs/envelope_models --data-dir data/first_10_subs
+
+Run train_envelope_models.py first. Calibration needs the per-repetition labels in the
+real Ninapro CSVs, so it has no --synthetic mode.""",
+    )
+    parser.add_argument(
+        "--config", default="configs/envelope_17class.json", help="Path to JSON experiment configuration file.",
+    )
+    parser.add_argument(
+        "--pretrained", type=Path, default=Path("outputs/envelope_models"),
+        help="Directory with ann.pth, snn.pth and normalization.npz from train_envelope_models.py; "
+             "results are written here.",
+    )
+    parser.add_argument("--data-dir", type=str, default=None, help="Directory with S*_E1_A1_combined.csv files.")
     args = parser.parse_args()
     cfg = load_config(args.config)
+    if args.data_dir is not None:
+        cfg.data_dir = args.data_dir
     validate_subject_split(cfg.train_subjects, cfg.val_subjects, cfg.test_subjects)
     if cfg.window_size < 5 or cfg.window_size % 5:
         parser.error("Window size must be a positive multiple of five.")
