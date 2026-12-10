@@ -1,13 +1,14 @@
 PYTHON ?= .venv/bin/python
 PYTEST ?= .venv/bin/pytest
 
-.PHONY: help setup verify test download-data proposal ablations benchmark envelope envelope-jitter calibrate present clean
+.PHONY: help setup verify test download-data proposal ablations benchmark envelope envelope-jitter calibrate ci-smoke present clean
 
 help:
 	@echo "Available targets:"
 	@echo "  make setup          Create Python 3.12 .venv and install dependencies"
 	@echo "  make verify         Check dependencies, accelerators (CUDA/MPS/CPU), and dataset"
 	@echo "  make test           Run pytest suite"
+	@echo "  make ci-smoke       1-epoch synthetic FF vs RLIF run on CPU (no dataset needed)"
 	@echo "  make download-data  Download and convert Ninapro DB2 subjects 1-10"
 	@echo "  make proposal       Run controlled Feed-Forward vs Recurrent SNN experiment"
 	@echo "  make ablations      Run hidden_size and beta ablation sweep"
@@ -29,6 +30,10 @@ verify:
 
 test:
 	$(PYTEST) -v
+
+ci-smoke:
+	$(PYTHON) scripts/run_proposal_comparison.py --synthetic --epochs 1 --device cpu --output-dir outputs/ci_smoke
+	test -s outputs/ci_smoke/comparison_metrics.json
 
 download-data:
 	$(PYTHON) scripts/download_ninapro_db2.py --subjects 1 2 3 4 5 6 7 8 9 10
