@@ -246,6 +246,7 @@ def _build_html(
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Team 6 — EMG SNN Project Presentation</title>
 <style>
   body {{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }}
@@ -254,6 +255,7 @@ def _build_html(
   header span {{ color: #475569; font-size: 13px; }}
   nav {{ display: flex; gap: 8px; padding: 12px 32px; background: #f1f5f9; border-bottom: 1px solid #cbd5e1; flex-wrap: wrap; }}
   nav button {{ border: 1px solid #cbd5e1; background: #fff; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 13px; }}
+  nav button:hover {{ border-color: #94a3b8; }}
   nav button.active {{ background: #0f172a; color: #fff; border-color: #0f172a; }}
   main {{ max-width: 1180px; margin: 24px auto; padding: 0 24px 48px; }}
   .panel {{ display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 24px; }}
