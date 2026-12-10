@@ -4,20 +4,20 @@ PYTEST ?= .venv/bin/pytest
 .PHONY: help setup verify test download-data proposal ablations benchmark envelope envelope-jitter calibrate ci-smoke present clean
 
 help:
-	@echo "Available targets:"
-	@echo "  make setup          Create Python 3.12 .venv and install dependencies"
-	@echo "  make verify         Check dependencies, accelerators (CUDA/MPS/CPU), and dataset"
-	@echo "  make test           Run pytest suite"
-	@echo "  make ci-smoke       1-epoch synthetic FF vs RLIF run on CPU (no dataset needed)"
-	@echo "  make download-data  Download and convert Ninapro DB2 subjects 1-10"
-	@echo "  make proposal       Run controlled Feed-Forward vs Recurrent SNN experiment"
-	@echo "  make ablations      Run hidden_size and beta ablation sweep"
-	@echo "  make benchmark      Run 8-epoch cross-subject SNN vs ANN benchmark"
-	@echo "  make envelope       Train log-envelope ANN and SNN (30 epochs)"
+	@echo "Available targets (override the interpreter with PYTHON=...):"
+	@echo "  make setup           Create Python 3.12 .venv and install dependencies"
+	@echo "  make verify          Check dependencies, accelerators, dataset, and frozen run records"
+	@echo "  make test            Run pytest suite"
+	@echo "  make ci-smoke        1-epoch synthetic FF vs RLIF run on CPU (no dataset needed)"
+	@echo "  make download-data   Download and convert Ninapro DB2 subjects 1-10"
+	@echo "  make proposal        Run controlled Feed-Forward vs Recurrent SNN experiment"
+	@echo "  make ablations       Run hidden_size and beta ablation sweep"
+	@echo "  make benchmark       Run 8-epoch cross-subject SNN vs ANN benchmark"
+	@echo "  make envelope        Train log-envelope ANN and SNN (30 epochs)"
 	@echo "  make envelope-jitter Train log-envelope models with channel-gain jitter 0.35"
-	@echo "  make calibrate      One-repetition personalization of the envelope checkpoints"
-	@echo "  make present        Launch interactive presentation and live inference dashboard"
-	@echo "  make clean          Remove temporary outputs and caches"
+	@echo "  make calibrate       One-repetition personalization of the envelope checkpoints"
+	@echo "  make present         Launch interactive presentation and live inference dashboard"
+	@echo "  make clean           Remove temporary outputs and caches"
 
 setup:
 	python3.12 -m venv .venv

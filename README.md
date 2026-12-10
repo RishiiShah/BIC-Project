@@ -77,6 +77,13 @@ make verify
 make test
 ```
 
+Other make targets wrap the experiment scripts so you need not remember their names (`make help` lists them):
+
+- `make proposal`, `make ablations`, `make benchmark`: delta-encoded LIF comparison, width and decay sweep, SNN vs. ANN benchmark
+- `make envelope`, `make envelope-jitter`, `make calibrate`: log-envelope training, the gain-jitter variant, one-repetition personalization
+- `make ci-smoke`: one-epoch synthetic run on the CPU, no dataset needed
+- `make present`: the dashboard
+
 The downloader writes ten CSVs to `data/first_10_subs/` (about 3 GB total). If you already have the Exercise B exports, place them there as `S1_E1_A1_combined.csv` through `S10_E1_A1_combined.csv`.
 
 ```bash
